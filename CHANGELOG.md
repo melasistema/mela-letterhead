@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-19
+
 ### Added
 
 - `typography.heading_rules` turns off the line under a first-level heading
@@ -561,7 +563,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   resolved configuration, in the document's own language, as the documentation
   has always said they were.
 
-[Unreleased]: https://github.com/melasistema/mela-letterhead/compare/v0.9.3...HEAD
+[Unreleased]: https://github.com/melasistema/mela-letterhead/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/melasistema/mela-letterhead/compare/v0.9.3...v0.10.0
 [0.9.3]: https://github.com/melasistema/mela-letterhead/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/melasistema/mela-letterhead/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/melasistema/mela-letterhead/compare/v0.9.0...v0.9.1
