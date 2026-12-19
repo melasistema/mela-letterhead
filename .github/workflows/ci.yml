@@ -153,7 +153,24 @@ jobs:
       # Not apt, obviously; these two actions are what install the same
       # programs on all three platforms.
       - name: Install Pandoc
+        if: runner.os != 'Windows'
         uses: pandoc/actions/setup@v1
+
+      # The action unpacks Pandoc's Windows zip with `unzip`, which the
+      # runner's bash no longer has. The same release, unpacked by PowerShell.
+      - name: Install Pandoc (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "pandoc"
+          New-Item -ItemType Directory -Force $zip | Out-Null
+          gh release download --repo jgm/pandoc --pattern "pandoc-*-windows-x86_64.zip" --dir $zip
+          Expand-Archive -Path (Join-Path $zip "pandoc-*-windows-x86_64.zip") -DestinationPath $zip -Force
+          $exe = Get-ChildItem -Path $zip -Recurse -Filter pandoc.exe | Select-Object -First 1
+          $exe.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & $exe.FullName --version
 
       - name: Install Typst
         uses: typst-community/setup-typst@v5
