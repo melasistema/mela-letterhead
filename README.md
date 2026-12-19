@@ -654,6 +654,7 @@ typography:
   justify: true
   hyphenate: true
   headings: { h1: 15pt, h2: 12.5pt, h3: 10.6pt, h4: 10pt }
+  heading_rules: { h1: true, h2: true }  # the line under a heading 1, above a heading 2
   table_size: 9.6pt
   quote_size: 9.9pt
   code_size: 0.82         # inline code, × the text around it
@@ -663,6 +664,12 @@ Leading and spacing are multiples of the font size, so they follow it. The
 paragraphs stand a blank line apart, as in a typed letter; bring
 `paragraph_spacing` down towards `leading` and they close up until a new one
 can no longer be told from the next line of the last.
+
+A first-level heading is printed with a line under it, and a second-level one
+with a hairline above it. They are what carries the hierarchy on the page, and
+`heading_rules` turns either off: `{ h1: false, h2: false }` leaves plain
+headings that keep their size and their place. Only these two have a line, so
+`h3` and `h4` are refused.
 
 #### Giving a band real colour
 
@@ -1052,9 +1059,10 @@ width as one holding a sentence. Widths are recomputed from the content, your
 (`markdown.bold_table_header: false` leaves it as written).
 
 **Horizontal rules.** `---` between sections is dropped in print: the hierarchy
-is already carried by the rules above the headings, and a full-width line on top
-of that reads as heavy. Keep them in the source if they help you write, or set
-`markdown.drop_horizontal_rules: false` to print them.
+is already carried by the lines around the headings (`typography.heading_rules`),
+and a full-width line on top of that reads as heavy. Keep them in the source if
+they help you write, or set `markdown.drop_horizontal_rules: false` to print
+them.
 
 **Inline code** becomes a grey field — the convention for a value left to be
 filled in later:

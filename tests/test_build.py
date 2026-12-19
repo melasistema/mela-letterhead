@@ -274,6 +274,32 @@ class TestBuild:
         # The quotations are not dragged along by the header band.
         assert resolved["palette"]["band"] == "#f5f5f7"
 
+    def test_the_lines_around_headings_can_be_turned_off(self, project):
+        # The letter has a heading 1 and a heading 2: with the lines on they
+        # are drawn, with them off the page has less on it and still builds.
+        original = (project / "letterhead.yaml").read_text(encoding="utf-8")
+        sizes = {}
+        for rules in (True, False):
+            flag = str(rules).lower()
+            text = original.replace(
+                "typography:\n",
+                f"typography:\n  heading_rules: {{ h1: {flag}, h2: {flag} }}\n",
+                1,
+            )
+            (project / "letterhead.yaml").write_text(text, encoding="utf-8")
+            config = config_module.load(project / "letterhead.yaml")
+            results = builder.build_all(config, keep_build=True)
+            pdf = results[0].pdf.read_bytes()
+            assert pdf.startswith(b"%PDF")
+            resolved = json.loads(
+                (config.build_dir / "example-letter" / "document.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            assert resolved["typography"]["heading_rules"] == {"h1": rules, "h2": rules}
+            sizes[rules] = len(pdf)
+        assert sizes[True] != sizes[False]
+
     def test_a_footer_set_in_lines_compiles(self, project):
         # On every page, and on a page narrow enough that a line has to break:
         # between two items, and inside the one item wider than the band.

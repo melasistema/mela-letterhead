@@ -141,6 +141,7 @@ typography:
     h2: 12.5pt
     h3: 10.6pt
     h4: 10pt
+  # heading_rules: { h1: true, h2: true } # the line under a heading 1, and above a heading 2
   # table_size: 9.6pt
   # quote_size: 9.9pt
   # code_size: 0.82 # inline code, a share of the text around it

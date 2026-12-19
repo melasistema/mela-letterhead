@@ -183,6 +183,12 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "h3": "10.6pt",
             "h4": "10pt",
         },
+        # The line under a first-level heading and the line above a
+        # second-level one. Off, the heading keeps its size and its spacing.
+        "heading_rules": {
+            "h1": True,
+            "h2": True,
+        },
         "table_size": "9.6pt",
         "quote_size": "9.9pt",
         # Inline code, relative to the surrounding text.
@@ -1041,6 +1047,7 @@ def _resolve_background(background: dict[str, Any]) -> dict[str, Any]:
 
 def _resolve_typography(typography: dict[str, Any]) -> dict[str, Any]:
     headings = typography.get("headings") or {}
+    rules = typography.get("heading_rules") or {}
     return {
         "size": units.to_points(typography["size"], "typography.size"),
         "leading": units.to_em(typography["leading"], "typography.leading"),
@@ -1055,6 +1062,13 @@ def _resolve_typography(typography: dict[str, Any]) -> dict[str, Any]:
                 f"typography.headings.{level}",
             )
             for level in ("h1", "h2", "h3", "h4")
+        },
+        "heading_rules": {
+            level: _flag(
+                rules.get(level, DEFAULT_CONFIG["typography"]["heading_rules"][level]),
+                f"typography.heading_rules.{level}",
+            )
+            for level in ("h1", "h2")
         },
         "table_size": units.to_points(typography["table_size"], "typography.table_size"),
         "quote_size": units.to_points(typography["quote_size"], "typography.quote_size"),

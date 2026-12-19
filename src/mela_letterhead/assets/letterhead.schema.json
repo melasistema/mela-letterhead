@@ -627,6 +627,19 @@
           },
           "additionalProperties": false
         },
+        "heading_rules": {
+          "description": "The line under a first-level heading and the line above a second-level one. Off, the heading keeps its size and its spacing.",
+          "type": "object",
+          "properties": {
+            "h1": {
+              "type": "boolean"
+            },
+            "h2": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
         "table_size": {
           "$ref": "#/$defs/length"
         },

@@ -1054,12 +1054,35 @@ class TestWrongKindOfValue:
             ("brand:\n  name: [1, 2]\n", "brand.name: expected a line of text"),
             ("brand:\n  author: { a: 1 }\n", "'brand.author' takes a single value"),
             ("typography:\n  justify: maybe\n", "typography.justify: expected true or false"),
+            (
+                "typography:\n  heading_rules:\n    h1: no thanks\n",
+                "typography.heading_rules.h1: expected true or false",
+            ),
+            (
+                "typography:\n  heading_rules:\n    h2: 1\n",
+                "typography.heading_rules.h2: expected true or false",
+            ),
             ("footer:\n  show: 1\n", "footer.show: expected true or false"),
         ],
     )
     def test_when_the_letterhead_is_resolved(self, tmp_path, written, named):
         with pytest.raises(ConfigError, match=re.escape(named)):
             build_inputs(tmp_path, written)
+
+    def test_the_lines_around_headings_are_on_unless_turned_off(self, tmp_path):
+        assert build_inputs(tmp_path, MINIMAL)["typography"]["heading_rules"] == {
+            "h1": True,
+            "h2": True,
+        }
+        off = "typography:\n  heading_rules:\n    h1: false\n"
+        assert build_inputs(tmp_path, MINIMAL + off)["typography"]["heading_rules"] == {
+            "h1": False,
+            "h2": True,
+        }
+
+    def test_only_the_first_two_headings_have_a_line_to_turn_off(self, tmp_path):
+        with pytest.raises(ConfigError, match="heading_rules.h3"):
+            make_config(tmp_path, "typography:\n  heading_rules:\n    h3: false\n")
 
     def test_the_hint_shows_the_section_as_it_is_written(self, tmp_path):
         with pytest.raises(ConfigError) as caught:

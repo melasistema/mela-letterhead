@@ -682,8 +682,10 @@
   show heading.where(level: 1): it => block(width: 100%, above: 0pt, below: 1.5em, {
     set text(font: cfg.fonts.sans, size: len(type.headings.h1), weight: 700)
     it.body
-    v(0.55em)
-    line(length: 100%, stroke: 1.2pt + accent.lighten(45%))
+    if type.heading_rules.h1 {
+      v(0.55em)
+      line(length: 100%, stroke: 1.2pt + accent.lighten(45%))
+    }
   })
 
   show heading.where(level: 2): it => block(
@@ -692,8 +694,10 @@
     below: 0.9em,
     breakable: false,
     {
-      line(length: 100%, stroke: 0.6pt + hairline)
-      v(0.62em)
+      if type.heading_rules.h2 {
+        line(length: 100%, stroke: 0.6pt + hairline)
+        v(0.62em)
+      }
       set text(font: cfg.fonts.sans, size: len(type.headings.h2), weight: 700)
       it.body
     },

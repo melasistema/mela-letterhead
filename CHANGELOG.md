@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `typography.heading_rules` turns off the line under a first-level heading
+  and the hairline above a second-level one. Both stay on unless asked.
+
 ## [0.9.3] — 2026-11-21
 
 ### Added
